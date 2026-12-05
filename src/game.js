@@ -86,7 +86,7 @@ export function createGame(levelNumber) {
 function same(a, b) {
   return a.x === b.x && a.y === b.y;
 }
-
+// TODO: Add score bonus system
 function blocked(position, level) {
   return (
     position.x < 0 ||
