@@ -529,6 +529,15 @@ if (
 ) {
     gameOver();
 }
+let lastFrameTime = 0;
+
+function gameLoop(timestamp) {
+    if (timestamp - lastFrameTime < 16) return;
+    lastFrameTime = timestamp;
+
+    updateGame();
+    requestAnimationFrame(gameLoop);
+}
 
 if (score > highScore) {
     highScore = score;
