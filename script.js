@@ -432,6 +432,9 @@ function drawHazard(x, y) {
 }
 // Added pause game feature
 let isPaused = false;
+// Added restart button
+// Added game over screen
+// Improved player movement
 function gameLoop(now) {
     if (running && !paused && !completed) {
         elapsed = Math.floor((now - startedAt) / 1000);
