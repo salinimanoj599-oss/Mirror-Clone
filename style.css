@@ -258,7 +258,15 @@ canvas {
     font: 700 24px 'Playfair Display', serif;
     margin: 12px 0;
 }
+.loading {
+    animation: pulse 1s infinite;
+}
 
+@keyframes pulse {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
 .overlay-card p {
     color: #bbb4cb;
     font-size: 12px;
