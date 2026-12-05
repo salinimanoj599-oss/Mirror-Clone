@@ -529,6 +529,8 @@ if (score > highScore) {
     highScore = score;
     localStorage.setItem("highScore", highScore);
 }
+document.getElementById("highScore").textContent =
+    "High Score: " + highScore;
 document.getElementById("restartBtn").addEventListener("click", () => {
     loadLevel(level);
 });
