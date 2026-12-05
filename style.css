@@ -273,6 +273,9 @@ canvas {
     line-height: 1.7;
     margin-bottom: 16px;
 }
+button:hover {
+    transform: scale(1.05);
+}
 /* Improved UI styling */
 /* Added mobile responsiveness */
 .game-board {
