@@ -518,6 +518,11 @@ document.getElementById("restartBtn").addEventListener("click", () => {
     location.reload();
 });
 document.getElementById("pauseBtn").addEventListener("click", togglePause);
+const winSound = new Audio("win.mp3");
+
+function gameWon() {
+    winSound.play();
+}
 
 document.getElementById("restartBtn").addEventListener("click", () => {
     loadLevel(level);
