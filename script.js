@@ -521,7 +521,14 @@ document.getElementById("restartBtn").addEventListener("click", () => {
 function gameWon() {
     winSound.play();
 }
-
+if (
+    player.x < obstacle.x + obstacle.width &&
+    player.x + player.width > obstacle.x &&
+    player.y < obstacle.y + obstacle.height &&
+    player.y + player.height > obstacle.y
+) {
+    gameOver();
+}
 
 if (score > highScore) {
     highScore = score;
