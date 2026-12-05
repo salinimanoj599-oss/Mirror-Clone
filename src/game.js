@@ -7,20 +7,16 @@ export const LEVELS = {
     rows: 7,
     mirrorX: true,
     mirrorY: false,
-
     playerStart: { x: 1, y: 5 },
     cloneStart: { x: 7, y: 5 },
-
     playerTarget: { x: 7, y: 1 },
     cloneTarget: { x: 1, y: 1 },
-
     walls: [
       { x: 3, y: 4 },
       { x: 5, y: 4 },
       { x: 3, y: 3 },
       { x: 5, y: 3 }
     ],
-
     hazards: []
   },
 
@@ -31,13 +27,10 @@ export const LEVELS = {
     rows: 7,
     mirrorX: true,
     mirrorY: false,
-
     playerStart: { x: 1, y: 5 },
     cloneStart: { x: 7, y: 5 },
-
     playerTarget: { x: 7, y: 1 },
     cloneTarget: { x: 1, y: 1 },
-
     walls: [
       { x: 2, y: 4 },
       { x: 6, y: 4 },
@@ -46,7 +39,6 @@ export const LEVELS = {
       { x: 4, y: 5 },
       { x: 4, y: 1 }
     ],
-
     hazards: [
       {
         path: [
@@ -95,13 +87,40 @@ function same(a, b) {
   return a.x === b.x && a.y === b.y;
 }
 
-function blocked(p, level) {
+function blocked(position, level) {
   return (
-    p.x < 0 ||
-    p.x >= level.cols ||
-    p.y < 0 ||
-    p.y >= level.rows ||
-    level.walls.some(w => same(w, p))
+    position.x < 0 ||
+    position.x >= level.cols ||
+    position.y < 0 ||
+    position.y >= level.rows ||
+    level.walls.some(w => same(w, position))
+  );
+}
+
+function hazardCollision(game, player, clone) {
+  return game.hazards.some(h => {
+    const position = h.path[h.index];
+
+    return (
+      same(position, player) ||
+      same(position, clone)
+    );
+  });
+}
+
+function moveHazards(hazards) {
+  return hazards.map(h => ({
+    ...h,
+    index:
+      (h.index + h.direction + h.path.length) %
+      h.path.length
+  }));
+}
+
+function checkWin(player, clone, level) {
+  return (
+    same(player, level.playerTarget) &&
+    same(clone, level.cloneTarget)
   );
 }
 
@@ -115,7 +134,6 @@ export function moveGame(game, dx, dy) {
     y: game.player.y + dy
   };
 
-  // Mirror movement
   const cloneDx = level.mirrorX ? -dx : dx;
   const cloneDy = level.mirrorY ? -dy : dy;
 
@@ -124,70 +142,37 @@ export function moveGame(game, dx, dy) {
     y: game.clone.y + cloneDy
   };
 
-  // Both characters must be able to move
   if (
     blocked(nextPlayer, level) ||
-    blocked(nextClone, level)
+    blocked(nextClone, level) ||
+    same(nextPlayer, nextClone)
   ) {
     return game;
   }
 
-  // Prevent the characters from occupying the same cell
-  if (same(nextPlayer, nextClone)) {
-    return game;
-  }
+  const nextGame = {
+    ...game,
+    player: nextPlayer,
+    clone: nextClone,
+    moves: game.moves + 1
+  };
 
-  // Move hazards
-  const nextHazards = game.hazards.map(h => {
-    const nextIndex =
-      (h.index + h.direction + h.path.length) %
-      h.path.length;
-
+  if (hazardCollision(nextGame, nextPlayer, nextClone)) {
     return {
-      ...h,
-      index: nextIndex
-    };
-  });
-
-  // Hazard collision
-  const hazardPositions = nextHazards.map(
-    h => h.path[h.index]
-  );
-
-  if (
-    hazardPositions.some(
-      h =>
-        same(h, nextPlayer) ||
-        same(h, nextClone)
-    )
-  ) {
-    return {
-      ...game,
-      hazards: nextHazards,
+      ...nextGame,
       status: "lost",
       message: "An energy hazard caught a reflection!"
     };
   }
 
-  const moves = game.moves + 1;
-
-  const won =
-    same(nextPlayer, level.playerTarget) &&
-    same(nextClone, level.cloneTarget);
+  const won = checkWin(nextPlayer, nextClone, level);
 
   return {
-    ...game,
-    player: nextPlayer,
-    clone: nextClone,
-    hazards: nextHazards,
-    moves,
-
+    ...nextGame,
     status: won ? "won" : "playing",
-
     score: won
-      ? Math.max(100, game.timeLeft * 10 - moves * 5)
+      ? Math.max(100, game.timeLeft * 10 - nextGame.moves * 5)
       : game.score,
-
     message: won
       ? "Both reflections reached their targets!"
       : ""
@@ -197,19 +182,31 @@ export function moveGame(game, dx, dy) {
 export function tickGame(game) {
   if (game.status !== "playing") return game;
 
-  const timeLeft = Math.max(0, game.timeLeft - 1);
+  const hazards = moveHazards(game.hazards);
 
-  return {
+  const nextGame = {
     ...game,
-    timeLeft,
-
-    status: timeLeft === 0 ? "lost" : "playing",
-
-    message:
-      timeLeft === 0
-        ? "Time ran out! Try again."
-        : ""
+    hazards,
+    timeLeft: Math.max(0, game.timeLeft - 1)
   };
+
+  if (hazardCollision(nextGame, game.player, game.clone)) {
+    return {
+      ...nextGame,
+      status: "lost",
+      message: "An energy hazard caught a reflection!"
+    };
+  }
+
+  if (nextGame.timeLeft === 0) {
+    return {
+      ...nextGame,
+      status: "lost",
+      message: "Time ran out! Try again."
+    };
+  }
+
+  return nextGame;
 }
 
 export function getLevel(levelNumber) {
