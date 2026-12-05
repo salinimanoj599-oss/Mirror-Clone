@@ -427,7 +427,7 @@ function drawHazard(x, y) {
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText("!", cx, cy);
-
+// Added restart button
     ctx.restore();
 }
 // Added pause game feature
