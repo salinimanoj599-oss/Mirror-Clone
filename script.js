@@ -503,6 +503,11 @@ function togglePause() {
         hideOverlay();
     }
 }
+const winSound = new Audio("win.mp3");
+
+function gameWon() {
+    winSound.play();
+}
 
 document.getElementById("pauseBtn").addEventListener("click", togglePause);
 
