@@ -430,7 +430,8 @@ function drawHazard(x, y) {
 
     ctx.restore();
 }
-
+// Added pause game feature
+let isPaused = false;
 function gameLoop(now) {
     if (running && !paused && !completed) {
         elapsed = Math.floor((now - startedAt) / 1000);
