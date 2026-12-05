@@ -266,6 +266,7 @@ canvas {
     margin-bottom: 16px;
 }
 /* Improved UI styling */
+/* Added mobile responsiveness */
 #overlayAction {
     padding: 13px 22px;
     background: linear-gradient(100deg, #9164df, #b46ad5);
