@@ -82,7 +82,7 @@ export function createGame(levelNumber) {
     message: ""
   };
 }
-
+// game
 function same(a, b) {
   return a.x === b.x && a.y === b.y;
 }
