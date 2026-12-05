@@ -523,7 +523,12 @@ const winSound = new Audio("win.mp3");
 function gameWon() {
     winSound.play();
 }
+let highScore = localStorage.getItem("highScore") || 0;
 
+if (score > highScore) {
+    highScore = score;
+    localStorage.setItem("highScore", highScore);
+}
 document.getElementById("restartBtn").addEventListener("click", () => {
     loadLevel(level);
 });
