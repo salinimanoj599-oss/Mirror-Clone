@@ -19,7 +19,7 @@ export const LEVELS = {
     ],
     hazards: []
   },
-
+// Level 2 completed
   2: {
     name: "Twin Peril",
     time: 150,
