@@ -430,6 +430,7 @@ function drawHazard(x, y) {
 // Added restart button
     ctx.restore();
 }
+// Added game over screen
 // Added pause game feature
 let isPaused = false;
 // Added restart button
