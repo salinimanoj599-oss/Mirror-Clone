@@ -517,13 +517,11 @@ if (score > highScore) {
 document.getElementById("restartBtn").addEventListener("click", () => {
     location.reload();
 });
-document.getElementById("pauseBtn").addEventListener("click", togglePause);
-const winSound = new Audio("win.mp3");
 
 function gameWon() {
     winSound.play();
 }
-let highScore = localStorage.getItem("highScore") || 0;
+
 
 if (score > highScore) {
     highScore = score;

@@ -267,6 +267,9 @@ canvas {
 }
 /* Improved UI styling */
 /* Added mobile responsiveness */
+.game-board {
+    transition: all 0.3s ease;
+}
 #overlayAction {
     padding: 13px 22px;
     background: linear-gradient(100deg, #9164df, #b46ad5);
